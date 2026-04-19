@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>RifkyShre DL - Premium Video Downloader</title>
+    <meta name="description" content="Layanan download video TikTok, Instagram, YouTube, dan Facebook dari RifkyShre (Aditya Rifky), Teknisi Komputer Pekanbaru.">
+    <meta name="keywords" content="RifkyShre, Aditya Rifky, Downloader Video TikTok, Instagram Downloader, Rifky Computer, YouTube Downloader, Facebook Downloader">
+    <meta name="author" content="RifkyShre">
+    <meta property="og:title" content="RifkyShre DL - Premium Video Downloader">
+    <meta property="og:description" content="Download video dari TikTok, Instagram, YouTube, dan Facebook dengan kualitas HD. Dikelola oleh Rifky Computer Pekanbaru.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                fontFamily: {
+                    sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    display: ['"Bebas Neue"', 'sans-serif'],
+                },
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#4d556b",
+                        "tertiary-fixed": "#ff909c",
+                        "outline-variant": "#40485d",
+                        "secondary-fixed-dim": "#bdbeff",
+                        "surface-variant": "#192540",
+                        "surface-bright": "#1f2b49",
+                        "primary-dim": "#9c48ea",
+                        "tertiary-fixed-dim": "#fa7c8b",
+                        "tertiary-container": "#fe7e8e",
+                        "on-secondary-fixed": "#160bae",
+                        "primary": "#cc97ff",
+                        "on-tertiary-fixed-variant": "#711227",
+                        "primary-fixed": "#c284ff",
+                        "surface-container-low": "#091328",
+                        "primary-container": "#c284ff",
+                        "secondary-dim": "#6063ee",
+                        "error-container": "#a70138",
+                        "primary-fixed-dim": "#b971ff",
+                        "surface-tint": "#cc97ff",
+                        "on-primary": "#47007c",
+                        "inverse-primary": "#842cd3",
+                        "surface-container-highest": "#192540",
+                        "surface-dim": "#060e20",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-high": "#141f38",
+                        "on-tertiary-fixed": "#39000d",
+                        "tertiary-dim": "#f47786",
+                        "background": "#060e20",
+                        "secondary": "#9093ff",
+                        "surface": "#060e20",
+                        "on-surface": "#dee5ff",
+                        "on-error-container": "#ffb2b9",
+                        "outline": "#6d758c",
+                        "on-tertiary": "#680921",
+                        "inverse-surface": "#faf8ff",
+                        "on-error": "#490013",
+                        "secondary-fixed": "#cdcdff",
+                        "error": "#ff6e84",
+                        "on-secondary": "#080079",
+                        "tertiary": "#ff95a0",
+                        "on-secondary-fixed-variant": "#3a3ac8",
+                        "on-primary-fixed-variant": "#430076",
+                        "on-tertiary-container": "#570018",
+                        "on-primary-fixed": "#000000",
+                        "secondary-container": "#2f2ebe",
+                        "on-surface-variant": "#a3aac4",
+                        "surface-container": "#0f1930",
+                        "on-primary-container": "#360061",
+                        "error-dim": "#d73357",
+                        "on-background": "#dee5ff",
+                        "on-secondary-container": "#ccccff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(221, 183, 255, 0.15), 0 0 40px rgba(76, 215, 246, 0.1);
+        }
+        /* Hamster Loader - From Uiverse.io by Nawsome */
+        .loader-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            width: 40px;
+            height: 40px;
+        }
+        .wheel-and-hamster {
+            --dur: 1s;
+            position: relative;
+            width: 12em;
+            height: 12em;
+            font-size: 3.3px;
+            transform: scale(1);
+        }
+        .wheel,
+        .hamster,
+        .hamster div,
+        .spoke {
+            position: absolute;
+        }
+        .wheel,
+        .spoke {
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .wheel {
+            background: radial-gradient(100% 100% at center,hsla(0,0%,60%,0) 47.8%,hsl(0,0%,60%) 48%);
+            z-index: 2;
+        }
+        .hamster {
+            animation: hamster var(--dur) ease-in-out infinite;
+            top: 50%;
+            left: calc(50% - 3.5em);
+            width: 7em;
+            height: 3.75em;
+            transform: rotate(4deg) translate(-0.8em,1.85em);
+            transform-origin: 50% 0;
+            z-index: 1;
+        }
+        .hamster__head {
+            animation: hamsterHead var(--dur) ease-in-out infinite;
+            background: hsl(30,90%,55%);
+            border-radius: 70% 30% 0 100% / 40% 25% 25% 60%;
+            box-shadow: 0 -0.25em 0 hsl(30,90%,80%) inset, 0.75em -1.55em 0 hsl(30,90%,90%) inset;
+            top: 0;
+            left: -2em;
+            width: 2.75em;
+            height: 2.5em;
+            transform-origin: 100% 50%;
+        }
+        .hamster__ear {
+            animation: hamsterEar var(--dur) ease-in-out infinite;
+            background: hsl(0,90%,85%);
+            border-radius: 50%;
+            box-shadow: -0.25em 0 hsl(30,90%,55%) inset;
+            top: -0.25em;
+            right: -0.25em;
+            width: 0.75em;
+            height: 0.75em;
+            transform-origin: 50% 75%;
+        }
+        .hamster__eye {
+            animation: hamsterEye var(--dur) linear infinite;
+            background-color: hsl(0,0%,0%);
+            border-radius: 50%;
+            top: 0.375em;
+            left: 1.25em;
+            width: 0.5em;
+            height: 0.5em;
+        }
+        .hamster__nose {
+            background: hsl(0,90%,75%);
+            border-radius: 35% 65% 85% 15% / 70% 50% 50% 30%;
+            top: 0.75em;
+            left: 0;
+            width: 0.2em;
+            height: 0.25em;
+        }
+        .hamster__body {
+            animation: hamsterBody var(--dur) ease-in-out infinite;
+            background: hsl(30,90%,90%);
+            border-radius: 50% 30% 50% 30% / 15% 60% 40% 40%;
+            box-shadow: 0.1em 0.75em 0 hsl(30,90%,55%) inset, 0.15em -0.5em 0 hsl(30,90%,80%) inset;
+            top: 0.25em;
+            left: 2em;
+            width: 4.5em;
+            height: 3em;
+            transform-origin: 17% 50%;
+            transform-style: preserve-3d;
+        }
+        .hamster__limb--fr, .hamster__limb--fl {
+            clip-path: polygon(0 0,100% 0,70% 80%,60% 100%,0% 100%,40% 80%);
+            top: 2em;
+            left: 0.5em;
+            width: 1em;
+            height: 1.5em;
+            transform-origin: 50% 0;
+        }
+        .hamster__limb--fr {
+            animation: hamsterFRLimb var(--dur) linear infinite;
+            background: linear-gradient(hsl(30,90%,80%) 80%,hsl(0,90%,75%) 80%);
+            transform: rotate(15deg) translateZ(-1px);
+        }
+        .hamster__limb--fl {
+            animation: hamsterFLLimb var(--dur) linear infinite;
+            background: linear-gradient(hsl(30,90%,90%) 80%,hsl(0,90%,85%) 80%);
+            transform: rotate(15deg);
+        }
+        .hamster__limb--br, .hamster__limb--bl {
+            border-radius: 0.75em 0.75em 0 0;
+            clip-path: polygon(0 0,100% 0,100% 30%,70% 90%,70% 100%,30% 100%,40% 90%,0% 30%);
+            top: 1em;
+            left: 2.8em;
+            width: 1.5em;
+            height: 2.5em;
+            transform-origin: 50% 30%;
+        }
+        .hamster__limb--br {
+            animation: hamsterBRLimb var(--dur) linear infinite;
+            background: linear-gradient(hsl(30,90%,80%) 90%,hsl(0,90%,75%) 90%);
+            transform: rotate(-25deg) translateZ(-1px);
+        }
+        .hamster__limb--bl {
+            animation: hamsterBLLimb var(--dur) linear infinite;
+            background: linear-gradient(hsl(30,90%,90%) 90%,hsl(0,90%,85%) 90%);
+            transform: rotate(-25deg);
+        }
+        .hamster__tail {
+            animation: hamsterTail var(--dur) linear infinite;
+            background: hsl(0,90%,85%);
+            border-radius: 0.25em 50% 50% 0.25em;
+            box-shadow: 0 -0.2em 0 hsl(0,90%,75%) inset;
+            top: 1.5em;
+            right: -0.5em;
+            width: 1em;
+            height: 0.5em;
+            transform: rotate(30deg) translateZ(-1px);
+            transform-origin: 0.25em 0.25em;
+        }
+        .spoke {
+            animation: spoke var(--dur) linear infinite;
+            background: radial-gradient(100% 100% at center,hsl(0,0%,60%) 4.8%,hsla(0,0%,60%,0) 5%), linear-gradient(hsla(0,0%,55%,0) 46.9%,hsl(0,0%,65%) 47% 52.9%,hsla(0,0%,65%,0) 53%) 50% 50% / 99% 99% no-repeat;
+        }
+        @keyframes hamster {
+            from, to { transform: rotate(4deg) translate(-0.8em,1.85em); }
+            50% { transform: rotate(0) translate(-0.8em,1.85em); }
+        }
+        @keyframes hamsterHead {
+            from, 25%, 50%, 75%, to { transform: rotate(0); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(8deg); }
+        }
+        @keyframes hamsterEye {
+            from, 90%, to { transform: scaleY(1); }
+            95% { transform: scaleY(0); }
+        }
+        @keyframes hamsterEar {
+            from, 25%, 50%, 75%, to { transform: rotate(0); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(12deg); }
+        }
+        @keyframes hamsterBody {
+            from, 25%, 50%, 75%, to { transform: rotate(0); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(-2deg); }
+        }
+        @keyframes hamsterFRLimb {
+            from, 25%, 50%, 75%, to { transform: rotate(50deg) translateZ(-1px); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(-30deg) translateZ(-1px); }
+        }
+        @keyframes hamsterFLLimb {
+            from, 25%, 50%, 75%, to { transform: rotate(-30deg); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(50deg); }
+        }
+        @keyframes hamsterBRLimb {
+            from, 25%, 50%, 75%, to { transform: rotate(-60deg) translateZ(-1px); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(20deg) translateZ(-1px); }
+        }
+        @keyframes hamsterBLLimb {
+            from, 25%, 50%, 75%, to { transform: rotate(20deg); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(-60deg); }
+        }
+        @keyframes hamsterTail {
+            from, 25%, 50%, 75%, to { transform: rotate(30deg) translateZ(-1px); }
+            12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(10deg) translateZ(-1px); }
+        }
+        @keyframes spoke {
+            from { transform: rotate(0); }
+            to { transform: rotate(-1turn); }
+        }
+        /* Old spinner - deprecated */
+        .loading-spinner { display: none; }
+        .truncate-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .result-card {
+            display: none;
+        }
+        .result-card.active {
+            display: block;
+        }
+        .hero-section.hidden-state {
+            display: none;
+        }
+        /* Quality Dropdown Fix - Prevent overflow */
+        .quality-dropdown-container {
+            position: relative;
+            z-index: 100;
+        }
+        
+        /* Theme Switch - Sun/Moon Day/Night Toggle From Uiverse.io by Galahhad */
+        .theme-switch {
+            --toggle-size: 12px;
+            --container-width: 5.625em;
+            --container-height: 2.5em;
+            --container-radius: 6.25em;
+            --container-light-bg: #3D7EAE;
+            --container-night-bg: #1D1F2C;
+            --circle-container-diameter: 3.375em;
+            --sun-moon-diameter: 2.125em;
+            --sun-bg: #ECCA2F;
+            --moon-bg: #C4C9D1;
+            --spot-color: #959DB1;
+            --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+            --stars-color: #fff;
+            --clouds-color: #F3FDFF;
+            --back-clouds-color: #AACADF;
+            --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+            --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+        }
+        .theme-switch, .theme-switch *, .theme-switch *::before, .theme-switch *::after {
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-size: var(--toggle-size);
+        }
+        .theme-switch__container {
+            width: var(--container-width);
+            height: var(--container-height);
+            background-color: var(--container-light-bg);
+            border-radius: var(--container-radius);
+            overflow: hidden;
+            cursor: pointer;
+            -webkit-box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+            box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            position: relative;
+        }
+        .theme-switch__container::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            -webkit-box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+            box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+            border-radius: var(--container-radius)
+        }
+        .theme-switch__checkbox {
+            display: none;
+        }
+        .theme-switch__circle-container {
+            width: var(--circle-container-diameter);
+            height: var(--circle-container-diameter);
+            background-color: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            left: var(--circle-container-offset);
+            top: var(--circle-container-offset);
+            border-radius: var(--container-radius);
+            -webkit-box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-transition: var(--circle-transition);
+            -o-transition: var(--circle-transition);
+            transition: var(--circle-transition);
+            pointer-events: none;
+        }
+        .theme-switch__sun-moon-container {
+            pointer-events: auto;
+            position: relative;
+            z-index: 2;
+            width: var(--sun-moon-diameter);
+            height: var(--sun-moon-diameter);
+            margin: auto;
+            border-radius: var(--container-radius);
+            background-color: var(--sun-bg);
+            -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+            box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+            -webkit-filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+            filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+            overflow: hidden;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+        }
+        .theme-switch__moon {
+            -webkit-transform: translateX(100%);
+            -ms-transform: translateX(100%);
+            transform: translateX(100%);
+            width: 100%;
+            height: 100%;
+            background-color: var(--moon-bg);
+            border-radius: inherit;
+            -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+            box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            position: relative;
+        }
+        .theme-switch__spot {
+            position: absolute;
+            top: 0.75em;
+            left: 0.312em;
+            width: 0.75em;
+            height: 0.75em;
+            border-radius: var(--container-radius);
+            background-color: var(--spot-color);
+            -webkit-box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+            box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+        }
+        .theme-switch__spot:nth-of-type(2) {
+            width: 0.375em;
+            height: 0.375em;
+            top: 0.937em;
+            left: 1.375em;
+        }
+        .theme-switch__spot:nth-of-type(3) {
+            width: 0.25em;
+            height: 0.25em;
+            top: 0.312em;
+            left: 0.812em;
+        }
+        .theme-switch__clouds {
+            width: 1.25em;
+            height: 1.25em;
+            background-color: var(--clouds-color);
+            border-radius: var(--container-radius);
+            position: absolute;
+            bottom: -0.625em;
+            left: 0.312em;
+            -webkit-box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+            box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+            -webkit-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+            -o-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+            transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+        }
+        .theme-switch__stars-container {
+            position: absolute;
+            color: var(--stars-color);
+            top: -100%;
+            left: 0.312em;
+            width: 2.75em;
+            height: auto;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+        }
+        .theme-switch__checkbox:checked + .theme-switch__container {
+            background-color: var(--container-night-bg);
+        }
+        .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
+            left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+        }
+        .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container:hover {
+            left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em)
+        }
+        .theme-switch__circle-container:hover {
+            left: calc(var(--circle-container-offset) + 0.187em);
+        }
+        .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__moon {
+            -webkit-transform: translate(0);
+            -ms-transform: translate(0);
+            transform: translate(0);
+        }
+        .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__clouds {
+            bottom: -4.062em;
+        }
+        .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__stars-container {
+            top: 50%;
+            -webkit-transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+            transform: translateY(-50%);
+        }
+        .custom-select-wrapper {
+            position: relative;
+        }
+        #qualityDropdownMenu {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            margin-top: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            background-color: var(--surface-container-high, #1a1a1a);
+            border: 1px solid var(--outline-variant, rgba(255,255,255,0.1));
+        }
+        #qualityDropdownMenu.hidden {
+            display: none !important;
+        }
+        .quality-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--on-surface, #fff);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .quality-option:hover {
+            background-color: var(--surface-bright, rgba(139, 92, 246, 0.1));
+            color: var(--primary, #a855f7);
+        }
+        .quality-option.selected {
+            background-color: var(--primary-container, rgba(139, 92, 246, 0.2));
+            color: var(--on-primary-container, #fff);
+            font-weight: 500;
+        }
+        .quality-option.selected::after {
+            content: 'check';
+            font-family: 'Material Symbols Outlined';
+            font-size: 18px;
+            color: var(--primary, #a855f7);
+        }
+        /* Light Theme Styles - Professional Clean Design */
+        html.light {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --accent-violet: #6366f1;
+            --accent-violet-light: #818cf8;
+            --accent-fuchsia: #a855f7;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+        
+        html.light body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        /* Light Mode Glass Panel */
+        html.light .glass-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Light Mode Sidebar */
+        html.light aside.glass-panel {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Light Mode Header */
+        html.light header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        /* Light Mode Navigation Items */
+        html.light .nav-item {
+            color: var(--text-secondary);
+        }
+        html.light .nav-item:hover {
+            background: #f1f5f9;
+            color: var(--accent-violet);
+        }
+        html.light .nav-item.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            color: var(--accent-violet) !important;
+            border-right: 3px solid var(--accent-violet);
+        }
+        
+        /* Light Mode Input Fields */
+        html.light input[type="text"],
+        html.light input[type="url"],
+        html.light select {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        html.light input[type="text"]:focus,
+        html.light input[type="url"]:focus,
+        html.light select:focus {
+            border-color: var(--accent-violet);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        /* Light Mode Buttons */
+        html.light .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+        }
+        html.light .btn-primary:hover {
+            box-shadow: 0 6px 8px -1px rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        /* Light Mode Cards */
+        html.light .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        html.light .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-violet-light);
+        }
+        
+        /* Light Mode Result Section */
+        html.light #resultSection {
+            background: var(--bg-secondary);
+        }
+        
+        /* Light Mode Modal */
+        html.light .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Light Mode History Items */
+        html.light .history-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+        }
+        html.light .history-item:hover {
+            border-color: var(--accent-violet-light);
+            background: #f8fafc;
+        }
+        
+        /* Light Mode Bottom Nav */
+        html.light nav.fixed.bottom-0 {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Light Mode Quality Select */
+        html.light #qualitySelect {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        html.light #qualitySelect option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 12px;
+        }
+        
+        /* Light Mode Text Colors Override */
+        html.light .text-on-surface { color: var(--text-primary); }
+        html.light .text-on-surface-variant { color: var(--text-secondary); }
+        html.light .text-primary { color: var(--accent-violet) !important; }
+        
+        /* Light Mode Gradient Text */
+        html.light .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Light Mode Badge */
+        html.light .badge {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-violet);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        
+        /* Light Mode Sidebar Override */
+        html.light nav.fixed.left-0 {
+            background: var(--bg-secondary) !important;
+            border-right: 1px solid var(--border-color) !important;
+        }
+        html.light nav .border-zinc-800\/50 {
+            border-color: var(--border-color) !important;
+        }
+        html.light nav button[class*="text-zinc-500"] {
+            color: var(--text-secondary) !important;
+        }
+        html.light nav button[class*="hover\:text-zinc-300"] {
+            color: var(--text-primary) !important;
+        }
+        html.light nav button[class*="hover\:bg-zinc-900"]:hover {
+            background: #f1f5f9 !important;
+        }
+        
+        /* Light Mode Feature Cards Override */
+        html.light .bg-zinc-900\/50,
+        html.light .bg-zinc-900 {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-color);
+        }
+        html.light .text-zinc-400 {
+            color: var(--text-secondary) !important;
+        }
+        html.light .text-zinc-500 {
+            color: var(--text-muted) !important;
+        }
+        
+        /* Light Mode Main Container */
+        html.light main {
+            background: var(--bg-primary);
+        }
+        
+        /* Light Mode Surface Containers */
+        html.light [class*="bg-surface-container"] {
+            background: var(--bg-card) !important;
+            border-color: var(--border-color) !important;
+        }
+        html.light [class*="bg-surface-container-lowest"] {
+            background: #f1f5f9 !important;
+        }
+        html.light [class*="bg-surface-container-low"] {
+            background: var(--bg-card) !important;
+        }
+        html.light [class*="bg-surface-container-high"],
+        html.light [class*="hover\:bg-surface-container-high"]:hover {
+            background: #f1f5f9 !important;
+        }
+        html.light [class*="bg-surface-container-highest"] {
+            background: #e2e8f0 !important;
+        }
+        
+        /* Light Mode - Text colors on cards */
+        html.light [class*="bg-surface-container"] h3,
+        html.light [class*="bg-zinc-900"] h3,
+        html.light .text-violet-400 {
+            color: var(--accent-violet) !important;
+        }
+        html.light [class*="bg-surface-container"] p,
+        html.light [class*="bg-zinc-900"] p {
+            color: var(--text-secondary) !important;
+        }
+        html.light [class*="bg-surface-container"] .material-symbols-outlined,
+        html.light [class*="bg-zinc-900"] .material-symbols-outlined {
+            color: var(--accent-violet) !important;
+        }
+        
+        /* Fix icon containers */
+        html.light [class*="bg-violet-500\/10"] {
+            background: rgba(99, 102, 241, 0.1) !important;
+        }
+        html.light [class*="bg-tertiary\/10"] {
+            background: rgba(168, 85, 247, 0.1) !important;
+        }
+        html.light [class*="bg-primary-container\/10"] {
+            background: rgba(99, 102, 241, 0.1) !important;
+        }
+        /* Bottom Nav Active State */
+        .nav-item {
+            position: relative;
+        }
+        .nav-item.active {
+            color: #a78bfa !important; /* violet-400 */
+        }
+        .nav-item.active .material-symbols-outlined {
+            font-variation-settings: "FILL" 1, "wght" 500;
+            filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.5));
+        }
+        .nav-item.active::after {
+            opacity: 1 !important;
+        }
+        .nav-item.active span {
+            color: #a78bfa;
+        }
+        /* Dev Button Gradient Glow */
+        .dev-button {
+            position: relative;
+            overflow: visible;
+        }
+        .dev-button::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #8b5cf6, #d946ef, #a855f7);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+            filter: blur(4px);
+        }
+        .dev-button:hover::before {
+            opacity: 0.6;
+        }
+        .dev-button:hover {
+            border-color: rgba(139, 92, 246, 0.5) !important;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Click animation for profile icon */
+        @keyframes clickPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .profile-click-animation {
+            animation: clickPulse 2s ease-in-out infinite;
+            transition: transform 0.2s ease;
+        }
+        .profile-click-animation:active {
+            transform: scale(0.95);
+        }
+
+        /* ========================================
+           LIGHTWEIGHT SCROLL ANIMATIONS
+           ======================================== */
+        
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #cc97ff 0%, #9093ff 50%, #00b4d8 100%);
+            z-index: 9999;
+            transform-origin: left;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Fade Up Animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scale Fade Animation */
+        @keyframes scaleFade {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Slide Left Animation */
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Animation Classes - Initially Hidden */
+        .anim-fade-up {
+            opacity: 0;
+        }
+
+        .anim-scale {
+            opacity: 0;
+        }
+
+        .anim-slide-left {
+            opacity: 0;
+        }
+
+        /* Animation Classes - When Visible */
+        .anim-fade-up.visible {
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+
+        .anim-scale.visible {
+            animation: scaleFade 0.5s ease-out forwards;
+        }
+
+        .anim-slide-left.visible {
+            animation: slideLeft 0.5s ease-out forwards;
+        }
+
+        /* Stagger delays for children */
+        .anim-slide-left.visible:nth-child(1) { animation-delay: 0ms; }
+        .anim-slide-left.visible:nth-child(2) { animation-delay: 100ms; }
+        .anim-slide-left.visible:nth-child(3) { animation-delay: 200ms; }
+        .anim-slide-left.visible:nth-child(4) { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-white antialiased">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- SideNavBar (Desktop) -->
+    <nav class="hidden lg:flex flex-col h-screen w-64 bg-zinc-950 border-r border-zinc-900 fixed left-0 top-0 z-40">
+        <!-- Navigation Items -->
+        <div class="flex flex-col gap-1 px-3 pt-4">
+            <button id="sidebarDownloader" class="flex items-center gap-3 bg-violet-500/10 text-violet-400 border-r-2 border-violet-500 px-4 py-3 font-medium text-sm transition-all text-left rounded-l-lg">
+                <span class="material-symbols-outlined">download</span>
+                Downloader
+            </button>
+            <button id="sidebarLibrary" class="flex items-center gap-3 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900 px-4 py-3 font-medium text-sm transition-all text-left rounded-lg">
+                <span class="material-symbols-outlined">folder_zip</span>
+                My Library
+            </button>
+            <button id="sidebarSupported" class="flex items-center gap-3 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900 px-4 py-3 font-medium text-sm transition-all text-left rounded-lg">
+                <span class="material-symbols-outlined">language</span>
+                Supported Sites
+            </button>
+            <button id="sidebarSettings" class="flex items-center gap-3 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900 px-4 py-3 font-medium text-sm transition-all text-left rounded-lg mt-2">
+                <span class="material-symbols-outlined">settings</span>
+                Settings
+            </button>
+            <button id="sidebarProfile" class="flex items-center gap-3 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900 px-4 py-3 font-medium text-sm transition-all text-left rounded-lg">
+                <span class="material-symbols-outlined">person</span>
+                Profile
+            </button>
+        </div>
+    </nav>
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 left-0 right-0 bg-black/60 backdrop-blur-md z-50 border-b border-white/10">
+        <!-- Logo at top left, About Me at top right -->
+        <div class="flex items-center justify-between px-3 sm:px-4 lg:px-6 h-12 sm:h-14">
+            <!-- Logo at top left corner -->
+            <div class="shrink-0 flex items-center gap-2">
+                <span class="material-symbols-outlined text-violet-400 text-lg sm:text-xl">download</span>
+                <span class="text-lg sm:text-xl font-display tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-500 uppercase">RifkyShre DL</span>
+            </div>
+            <!-- About Me Button at top right -->
+            <div class="shrink-0">
+                <a href="https://rifkyshre.biz.id" target="_blank" rel="noopener noreferrer" class="profile-click-animation flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:bg-white/10 hover:scale-105 active:scale-95 transition-all duration-300">
+                    <span class="material-symbols-outlined text-primary text-base">person</span>
+                    <span class="hidden sm:inline ml-1.5 text-xs font-medium">About</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-24 lg:pl-64 min-h-screen">
+        <!-- Hero Section -->
+        <section id="heroSection" class="hero-section relative min-h-[calc(100vh-6rem)] flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+            <!-- Decorative Ambient Glows -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -z-10 w-[600px] h-[600px] bg-primary/20 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-1/4 left-1/4 -z-10 w-[400px] h-[400px] bg-tertiary/10 blur-[100px] rounded-full"></div>
+            
+            <h1 class="anim-scale text-3xl md:text-5xl lg:text-6xl font-black tracking-tight text-on-surface mb-6 leading-tight">
+                Download Any Video,<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary">Anywhere.</span>
+            </h1>
+            <p class="anim-fade-up max-w-2xl text-base md:text-xl text-on-surface-variant font-light mb-12 px-4">
+                High-quality video downloads from supported platforms. Fast, reliable, and easy to use.
+            </p>
+            
+            <!-- Hero URL Input -->
+            <div class="anim-scale w-full max-w-3xl relative group px-4">
+                <div class="absolute -inset-1 bg-gradient-to-r from-primary to-tertiary rounded-2xl blur opacity-25 group-focus-within:opacity-50 transition duration-1000 group-focus-within:duration-200"></div>
+                <div class="relative flex flex-col md:flex-row gap-3 p-2 bg-surface-container-highest/80 backdrop-blur-2xl rounded-2xl border border-outline-variant/30">
+                    <div class="flex-grow flex items-center px-4 gap-3">
+                        <span class="material-symbols-outlined text-outline">link</span>
+                        <input id="urlInput" class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline py-3 md:py-4 text-base md:text-lg" placeholder="Enter video URL..." type="text">
+                    </div>
+                    <button id="fetchBtn" class="bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed font-bold px-6 md:px-10 py-3 md:py-4 rounded-xl hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
+                        <span id="btnText">Download</span>
+                        <span id="btnSpinner" class="loader-wrapper hidden">
+                            <div class="wheel-and-hamster">
+                                <div class="wheel"></div>
+                                <div class="hamster">
+                                    <div class="hamster__body">
+                                        <div class="hamster__head">
+                                            <div class="hamster__ear"></div>
+                                            <div class="hamster__eye"></div>
+                                            <div class="hamster__nose"></div>
+                                        </div>
+                                        <div class="hamster__limb hamster__limb--fr"></div>
+                                        <div class="hamster__limb hamster__limb--fl"></div>
+                                        <div class="hamster__limb hamster__limb--br"></div>
+                                        <div class="hamster__limb hamster__limb--bl"></div>
+                                        <div class="hamster__tail"></div>
+                                    </div>
+                                </div>
+                                <div class="spoke"></div>
+                            </div>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="mt-4 text-error text-sm font-medium hidden"></div>
+
+            <!-- Supported Platforms -->
+            <div class="mt-12 md:mt-20 flex flex-wrap justify-center items-center gap-6 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500 px-4">
+                <div class="anim-slide-left flex items-center gap-2">
+                    <span class="material-symbols-outlined text-2xl md:text-3xl">play_circle</span>
+                    <span class="font-bold tracking-tight text-sm md:text-base">YouTube</span>
+                </div>
+                <div class="anim-slide-left flex items-center gap-2">
+                    <span class="material-symbols-outlined text-2xl md:text-3xl">camera_outdoor</span>
+                    <span class="font-bold tracking-tight text-sm md:text-base">Instagram</span>
+                </div>
+                <div class="anim-slide-left flex items-center gap-2">
+                    <span class="material-symbols-outlined text-2xl md:text-3xl">social_leaderboard</span>
+                    <span class="font-bold tracking-tight text-sm md:text-base">Facebook</span>
+                </div>
+                <div class="anim-slide-left flex items-center gap-2">
+                    <span class="material-symbols-outlined text-2xl md:text-3xl">music_note</span>
+                    <span class="font-bold tracking-tight text-sm md:text-base">TikTok</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Result Section (Hidden by default) -->
+        <section id="resultSection" class="result-card hidden px-4 md:px-8 py-8 min-h-[calc(100vh-6rem)] flex items-center justify-center relative overflow-hidden">
+            <!-- Abstract Background Orbs -->
+            <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-primary-container/20 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-tertiary/10 rounded-full blur-[120px] pointer-events-none"></div>
+            
+            <!-- The Download Modal -->
+            <div class="max-w-4xl w-full glass-panel neon-glow rounded-[2rem] border border-outline-variant/30 overflow-hidden relative z-10">
+                <div class="flex flex-col md:flex-row h-full">
+                    <!-- Left Column: Media Preview -->
+                    <div class="w-full md:w-5/12 p-6 md:p-8 border-b md:border-b-0 md:border-r border-outline-variant/20 bg-surface-container-lowest/50">
+                        <div class="relative aspect-[9/16] md:aspect-[4/5] rounded-2xl overflow-hidden group mb-6 shadow-2xl">
+                            <img id="resultThumb" class="w-full h-full object-cover" src="" alt="Preview">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4 md:p-6">
+                                <span id="resultDuration" class="hidden inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[10px] font-black uppercase tracking-widest text-white w-fit mb-2">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full"></span> Video
+                                </span>
+                                <h3 id="resultTitle" class="text-white font-bold text-sm md:text-lg leading-tight max-w-full overflow-hidden text-ellipsis whitespace-nowrap">Loading...</h3>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-lg" style='font-variation-settings: "FILL" 1;'>movie</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-on-surface-variant font-bold uppercase tracking-tighter">Source</p>
+                                    <p id="resultSource" class="text-sm font-semibold">Instagram</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-tertiary text-lg">person</span>
+                                </div>
+                                <div class="overflow-hidden">
+                                    <p class="text-xs text-on-surface-variant font-bold uppercase tracking-tighter">Creator</p>
+                                    <p id="resultUsername" class="text-sm font-semibold truncate-text">@username</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Settings & Controls -->
+                    <div class="w-full md:w-7/12 p-6 md:p-12 flex flex-col gap-6">
+                        <div class="flex justify-between items-start">
+                            <div class="overflow-hidden min-w-0 flex-1">
+                                <h2 class="text-2xl md:text-3xl font-black text-on-background tracking-tighter font-headline mb-1 max-w-full overflow-hidden text-ellipsis whitespace-nowrap">Download Ready</h2>
+                                <p class="text-on-surface-variant text-sm font-medium">Select your preferred format and quality.</p>
+                            </div>
+                            <button id="closeResultBtn" class="p-2 hover:bg-surface-bright rounded-full transition-colors shrink-0">
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Format Type Toggle -->
+                        <div class="space-y-3">
+                            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] px-1">Format Type</label>
+                            <div class="flex p-1 bg-surface-container-lowest rounded-2xl gap-1 border border-outline-variant/10">
+                                <button id="videoTab" class="flex-1 py-3 px-2 md:px-4 rounded-xl flex items-center justify-center gap-2 bg-gradient-to-r from-primary/20 to-primary-container/20 text-primary font-bold transition-all border border-primary/20 text-xs md:text-sm">
+                                    <span class="material-symbols-outlined text-sm" style='font-variation-settings: "FILL" 1;'>videocam</span>
+                                    Video
+                                </button>
+                                <button id="audioTab" class="flex-1 py-3 px-2 md:px-4 rounded-xl flex items-center justify-center gap-2 text-on-surface-variant hover:bg-surface-container-high font-bold transition-all text-xs md:text-sm">
+                                    <span class="material-symbols-outlined text-sm">audiotrack</span>
+                                    Audio
+                                </button>
+                                <button id="imageTab" class="flex-1 py-3 px-2 md:px-4 rounded-xl flex items-center justify-center gap-2 text-on-surface-variant hover:bg-surface-container-high font-bold transition-all text-xs md:text-sm hidden">
+                                    <span class="material-symbols-outlined text-sm">image</span>
+                                    Photo
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Quality Selection - Platform Specific -->
+                        <div class="space-y-3 quality-dropdown-container">
+                            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] px-1">Quality</label>
+                            <div class="relative custom-select-wrapper">
+                                <!-- Hidden native select for value storage -->
+                                <select id="qualitySelect" class="hidden">
+                                    <option value="auto">Auto (Best Available)</option>
+                                    <option value="4k">4K Ultra HD (2160p)</option>
+                                    <option value="1080">Full HD (1080p)</option>
+                                    <option value="720">HD (720p)</option>
+                                    <option value="480">SD (480p)</option>
+                                    <option value="360">Low (360p)</option>
+                                </select>
+                                <!-- Custom dropdown trigger -->
+                                <button id="qualitySelectTrigger" type="button" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 pr-10 text-on-surface focus:ring-2 focus:ring-primary/50 outline-none text-sm text-left flex items-center justify-between cursor-pointer">
+                                    <span id="qualitySelectedText">Auto (Best Available)</span>
+                                    <span class="material-symbols-outlined text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+                                </button>
+                                <!-- Custom dropdown menu -->
+                                <div id="qualityDropdownMenu" class="absolute left-0 right-0 top-full mt-1 bg-surface-container-high border border-outline-variant/30 rounded-xl shadow-lg max-h-48 overflow-y-auto z-50 hidden">
+                                    <!-- Options will be populated by JS -->
+                                </div>
+                            </div>
+                            <p id="qualityNote" class="text-[10px] text-on-surface-variant/70 px-1">Available qualities depend on the source platform</p>
+                        </div>
+                        
+                        <!-- Download Links Container -->
+                        <div id="downloadContainer" class="space-y-3">
+                            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] px-1">Available Downloads</label>
+                            <div id="downloadLinks" class="flex flex-col gap-3 max-h-60 overflow-y-auto">
+                                <!-- Download links will be inserted here -->
+                            </div>
+                            <!-- Watermark -->
+                            <p class="text-[10px] text-on-surface-variant/60 text-center mt-2">Powered by RifkyShre</p>
+                        </div>
+
+                        <!-- Type Badge -->
+                        <div id="typeBadge" class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-tertiary/20 text-tertiary text-xs font-bold uppercase tracking-wider">Video</span>
+                        </div>
+                        
+                        <!-- Download Action -->
+                        <div class="mt-auto">
+                            <button id="backToSearchBtn" class="w-full py-4 md:py-5 rounded-2xl bg-surface-container-high text-on-surface font-bold text-sm md:text-lg tracking-tight hover:bg-surface-bright transition-all flex items-center justify-center gap-3 border border-outline-variant/20">
+                                <span class="material-symbols-outlined text-xl">arrow_back</span>
+                                Back to Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-16 md:py-24 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-12 md:mb-16 anim-fade-up">
+                <h2 class="text-2xl md:text-4xl font-bold mb-4">How It Works</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Step 1 -->
+                <div class="anim-slide-left p-6 md:p-8 rounded-2xl bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container-high transition-colors group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-violet-500/10 flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-primary text-2xl md:text-3xl">content_copy</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2">Copy Link</h3>
+                    <p class="text-on-surface-variant font-light text-sm md:text-base">Copy the URL of the video you want to download from any supported platform.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="anim-slide-left p-6 md:p-8 rounded-2xl bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container-high transition-colors group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-tertiary/10 flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-tertiary text-2xl md:text-3xl">content_paste</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2">Paste</h3>
+                    <p class="text-on-surface-variant font-light text-sm md:text-base">Paste the URL into the input field. The system will analyze the link automatically.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="anim-slide-left p-6 md:p-8 rounded-2xl bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container-high transition-colors group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-primary-container/10 flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-primary-container text-2xl md:text-3xl">download</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2">Download</h3>
+                    <p class="text-on-surface-variant font-light text-sm md:text-base">Select your preferred quality and format. Download will begin immediately.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BottomNavBar (Mobile) -->
+    <nav id="bottomNav" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 lg:hidden bg-zinc-950/80 backdrop-blur-2xl shadow-[0_-10px_40px_rgba(139,92,246,0.1)] rounded-t-2xl">
+        <button id="bottomHome" class="nav-item active flex flex-col items-center justify-center text-zinc-600 hover:text-violet-300 tap-highlight-none active:scale-90 transition-all duration-300 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-violet-400 after:rounded-full after:opacity-0 after:transition-opacity after:duration-300" data-nav="home">
+            <span class="material-symbols-outlined transition-all duration-300">home</span>
+            <span class="label-sm font-bold tracking-widest text-[10px] mt-1 transition-all duration-300">Home</span>
+        </button>
+        <button id="bottomLibrary" class="nav-item flex flex-col items-center justify-center text-zinc-600 hover:text-violet-300 tap-highlight-none active:scale-90 transition-all duration-300 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-violet-400 after:rounded-full after:opacity-0 after:transition-opacity after:duration-300" data-nav="library">
+            <span class="material-symbols-outlined transition-all duration-300">video_library</span>
+            <span class="label-sm font-bold tracking-widest text-[10px] mt-1 transition-all duration-300">Library</span>
+        </button>
+        <button id="bottomBrowser" class="nav-item flex flex-col items-center justify-center text-zinc-600 hover:text-violet-300 tap-highlight-none active:scale-90 transition-all duration-300 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-violet-400 after:rounded-full after:opacity-0 after:transition-opacity after:duration-300" data-nav="browser">
+            <span class="material-symbols-outlined transition-all duration-300">language</span>
+            <span class="label-sm font-bold tracking-widest text-[10px] mt-1 transition-all duration-300">Support</span>
+        </button>
+        <button id="bottomSettings" class="nav-item flex flex-col items-center justify-center text-zinc-600 hover:text-violet-300 tap-highlight-none active:scale-90 transition-all duration-300 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-violet-400 after:rounded-full after:opacity-0 after:transition-opacity after:duration-300" data-nav="settings">
+            <span class="material-symbols-outlined transition-all duration-300">settings</span>
+            <span class="label-sm font-bold tracking-widest text-[10px] mt-1 transition-all duration-300">Settings</span>
+        </button>
+        <button id="bottomProfile" class="nav-item flex flex-col items-center justify-center text-zinc-600 hover:text-violet-300 tap-highlight-none active:scale-90 transition-all duration-300 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-violet-400 after:rounded-full after:opacity-0 after:transition-opacity after:duration-300" data-nav="profile">
+            <span class="material-symbols-outlined transition-all duration-300">person</span>
+            <span class="label-sm font-bold tracking-widest text-[10px] mt-1 transition-all duration-300">Profile</span>
+        </button>
+    </nav>
+
+    <!-- My Library Modal -->
+    <div id="libraryModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="libraryOverlay"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl max-h-[80vh] overflow-hidden">
+            <div class="glass-panel neon-glow rounded-2xl border border-outline-variant/30 m-4 flex flex-col max-h-[80vh]">
+                <div class="flex justify-between items-center p-6 border-b border-outline-variant/20">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">folder_zip</span>
+                        <h2 class="text-xl font-bold">My Library</h2>
+                    </div>
+                    <button id="closeLibraryBtn" class="p-2 hover:bg-surface-bright rounded-full transition-colors">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div id="libraryContent" class="p-6 overflow-y-auto flex-1">
+                    <p class="text-on-surface-variant text-center py-8">Your library is empty. Download videos to see them here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supported Sites Modal -->
+    <div id="supportedModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="supportedOverlay"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg">
+            <div class="glass-panel neon-glow rounded-2xl border border-outline-variant/30 m-4">
+                <div class="flex justify-between items-center p-6 border-b border-outline-variant/20">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-tertiary">language</span>
+                        <h2 class="text-xl font-bold">Supported Sites</h2>
+                    </div>
+                    <button id="closeSupportedBtn" class="p-2 hover:bg-surface-bright rounded-full transition-colors">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="material-symbols-outlined text-red-500">play_circle</span>
+                                <span class="font-bold">YouTube</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant">Videos, Shorts, Music</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="material-symbols-outlined text-pink-500">camera_outdoor</span>
+                                <span class="font-bold">Instagram</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant">Reels, Posts, Carousel</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="material-symbols-outlined text-blue-500">social_leaderboard</span>
+                                <span class="font-bold">Facebook</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant">Videos, Reels</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="material-symbols-outlined text-white">music_note</span>
+                                <span class="font-bold">TikTok</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant">Videos, Image, Audio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="settingsOverlay"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md">
+            <div class="glass-panel neon-glow rounded-2xl border border-outline-variant/30 m-4">
+                <div class="flex justify-between items-center p-6 border-b border-outline-variant/20">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary">settings</span>
+                        <h2 class="text-xl font-bold">Settings</h2>
+                    </div>
+                    <button id="closeSettingsBtn" class="p-2 hover:bg-surface-bright rounded-full transition-colors">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- Theme Toggle -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined">dark_mode</span>
+                            <div>
+                                <p class="font-semibold">Dark Mode</p>
+                                <p class="text-xs text-on-surface-variant">Toggle between dark and light theme</p>
+                            </div>
+                        </div>
+                        <label class="theme-switch">
+                            <input type="checkbox" class="theme-switch__checkbox" id="themeToggle">
+                            <div class="theme-switch__container">
+                                <div class="theme-switch__clouds"></div>
+                                <div class="theme-switch__circle-container">
+                                    <div class="theme-switch__sun-moon-container">
+                                        <div class="theme-switch__moon">
+                                            <div class="theme-switch__spot"></div>
+                                            <div class="theme-switch__spot"></div>
+                                            <div class="theme-switch__spot"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="theme-switch__stars-container">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 132.639 4.51275C130.24 4.85204 128.116 5.56159 126.035 6.81536C124.069 8.00161 122.257 9.82293 121.236 12.4653C119.572 16.7112 120.052 21.1607 121.937 24.9796C122.817 26.7638 123.699 28.2237 125.213 29.5872C127.723 31.8577 130.899 32.8285 134.326 33.2295C137.194 33.5622 140.405 32.9036 143.266 31.2945C143.722 31.0381 144.065 30.5649 144.179 30.0345C144.268 29.6243 144.184 29.1244 143.813 28.7725C141.632 26.6834 139.009 24.8858 137.058 22.3439C132.082 15.8887 130.953 7.4616 135.831 3.00688ZM133.056 12.8131C132.522 12.0092 131.134 11.5451 129.988 12.1684C128.857 12.7857 128.547 14.0161 129.081 14.8199C130.396 16.7797 132.758 18.1594 135.997 18.6503C136.253 18.6905 136.55 18.6531 136.793 18.5293C137.473 18.187 137.877 17.1815 137.535 16.5014C137.198 15.8288 136.163 15.443 135.462 15.7553C133.639 16.5609 132.282 15.9226 131.409 14.4782C131.238 14.2082 131.262 13.7564 131.526 13.5144C131.79 13.2724 132.152 13.2046 132.422 13.3758C132.585 13.4791 132.961 13.6082 133.262 13.6485C133.564 13.6889 134.022 13.4768 134.158 13.1431C134.294 12.8095 134.291 12.617 133.056 12.8131ZM135.054 18.4296L135.041 18.4333L135.043 18.4228L135.054 18.4296Z" fill="white"/>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M122.935 1.59825C123.724 1.98395 124.15 2.73527 124.163 3.40508C124.181 4.35216 123.889 5.19355 123.271 5.93176C122.698 6.61551 121.874 7.07316 120.842 7.36726C119.158 7.83962 117.595 7.35566 116.633 6.32634C115.679 5.30599 115.462 3.67297 115.955 2.27549C116.346 1.16859 117.218 0.490747 118.435 0.177186C119.741 -0.158534 121.274 0.0883024 122.338 1.02332C122.558 1.21712 122.753 1.40624 122.935 1.59825ZM124.904 8.62752C124.612 8.68779 124.279 8.61991 124.065 8.40126C123.88 8.21185 123.841 7.91401 123.969 7.68372C124.177 7.30302 124.331 6.87224 124.421 6.40352C124.625 5.33587 124.373 4.29875 123.729 3.41822C123.112 2.57226 122.172 2.02168 121.057 1.85234C120.156 1.71847 119.284 1.92133 118.627 2.44506C118.025 2.92586 117.667 3.58387 117.536 4.34199C117.334 5.58905 117.579 6.83615 118.224 7.78064C119.243 9.26854 121.106 9.92455 122.948 9.38485C123.271 9.29562 123.7 9.02865 123.962 8.88092C124.236 8.72619 124.587 8.73553 124.853 8.9189C125.162 9.13161 125.348 9.35834 125.504 9.66626C125.637 9.92876 125.548 10.2529 125.298 10.4122C124.933 10.6396 124.402 10.9676 123.969 11.0996C121.593 11.8069 119.094 10.9512 117.731 8.97023C116.871 7.69678 116.553 6.22829 116.807 4.64024C117.021 3.30656 117.613 2.16156 118.536 1.32627C119.468 0.482339 120.711 0.15264 122.016 0.348485C123.578 0.583456 124.901 1.38183 125.738 2.60422C126.555 3.79723 126.852 5.2404 126.551 6.65703C126.365 7.50618 126.003 8.21196 125.54 8.86724C125.336 9.16163 125.134 9.39391 124.904 8.62752ZM18.4279 18.4332L18.4148 18.4295L18.4164 18.44L18.4279 18.4332Z" fill="white"/>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M27.6005 33.977C27.6005 33.977 20.0153 35.5521 17.0328 30.8577C14.0502 26.1632 17.2618 20.569 17.2618 20.569C17.2618 20.569 21.0386 13.1072 27.7104 13.1072C34.3822 13.1072 34.3822 20.5293 34.3822 20.5293C34.3822 20.5293 41.952 27.1303 35.2802 33.977C35.2802 33.977 31.5216 40.8977 27.6005 33.977Z" fill="white"/>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M43.1982 19.7888C43.1982 19.7888 35.6129 21.3638 32.6304 16.6694C29.6479 11.9749 32.8595 6.38077 32.8595 6.38077C32.8595 6.38077 36.6363 -1.08109 43.3081 -1.08109C49.9799 -1.08109 49.9799 6.34102 49.9799 6.34102C49.9799 6.34102 57.5496 12.9421 50.8779 19.7888C50.8779 19.7888 47.1193 26.7095 43.1982 19.7888Z" fill="white"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal - Cinematic Design -->
+    <div id="profileModal" class="fixed inset-0 z-[100] hidden overflow-y-auto bg-[#060e20]">
+        <div class="min-h-full flex items-center justify-center p-4">
+            <div class="w-full max-w-4xl bg-[#060e20] rounded-3xl border border-[#40485d]/20 overflow-hidden shadow-[0_40px_80px_rgba(71,0,124,0.2)]">
+                <!-- Header with Close Button -->
+                <div class="relative h-32 bg-gradient-to-r from-violet-600/20 to-fuchsia-600/20">
+                    <button id="closeProfileBtn" class="absolute top-4 right-4 px-6 py-2 bg-gradient-to-r from-primary to-primary-dim text-on-primary-fixed rounded-full font-bold text-sm scale-95 active:scale-90 transition-transform hover:shadow-[0_0_20px_rgba(204,151,255,0.4)]">
+                        Back
+                    </button>
+                </div>
+                
+                <!-- Hero Section -->
+                <div class="px-8 pb-12 -mt-20 text-center">
+                    <!-- Profile Avatar Container -->
+                    <div class="relative mb-8 group inline-block">
+                        <div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full group-hover:bg-primary/30 transition-all"></div>
+                        <div class="relative w-40 h-40 rounded-full p-1 bg-gradient-to-tr from-primary via-secondary to-primary-dim">
+                            <div class="w-full h-full rounded-full bg-surface-container-high border-4 border-surface overflow-hidden flex items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary">person</span>
+                                <!-- <img src="your-photo-url.jpg" class="w-full h-full object-cover" alt="RifkyShre"> -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface mb-4">RifkyShre</h2>
+                    <p class="font-headline text-xl md:text-2xl text-primary font-medium mb-12">Web Developer & UI/UX Enthusiast</p>
+                    
+                    <!-- Skill Chips -->
+                    <div class="flex flex-wrap justify-center gap-3 mb-12">
+                        <div class="px-5 py-1.5 rounded-full border border-[#40485d] bg-[#141f38] text-[#a3aac4] font-label text-xs uppercase tracking-widest hover:border-[#cc97ff]/50 hover:bg-[#cc97ff]/5 transition-all cursor-default shadow-[0_0_15px_rgba(204,151,255,0.1)]">
+                            JavaScript
+                        </div>
+                        <div class="px-5 py-1.5 rounded-full border border-[#40485d] bg-[#141f38] text-[#a3aac4] font-label text-xs uppercase tracking-widest hover:border-[#cc97ff]/50 hover:bg-[#cc97ff]/5 transition-all cursor-default shadow-[0_0_15px_rgba(204,151,255,0.1)]">
+                            UI/UX
+                        </div>
+                        <div class="px-5 py-1.5 rounded-full border border-[#40485d] bg-[#141f38] text-[#a3aac4] font-label text-xs uppercase tracking-widest hover:border-[#cc97ff]/50 hover:bg-[#cc97ff]/5 transition-all cursor-default shadow-[0_0_15px_rgba(204,151,255,0.1)]">
+                            Node.js
+                        </div>
+                    </div>
+                    
+                    <!-- Bio Section -->
+                    <div class="max-w-2xl mx-auto bg-[#091328] p-8 rounded-xl border border-[#40485d]/10 mb-12">
+                        <p class="text-[#a3aac4] text-lg leading-relaxed font-body">
+                            Hello! I am <span class="text-[#cc97ff] font-bold">RifkyShre</span>. I love building web applications that are fast, beautiful, and useful. Welcome to my projects!
+                        </p>
+                    </div>
+                    
+                    <!-- Links Bento Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                        <!-- Link Card 1 -->
+                        <a href="https://rifkyshre.biz.id" target="_blank" class="group relative overflow-hidden bg-[#091328] p-8 rounded-xl border border-[#40485d]/10 hover:border-[#cc97ff]/30 transition-all duration-500 hover:-translate-y-2 text-left">
+                            <div class="absolute -right-4 -top-4 w-24 h-24 bg-[#cc97ff]/5 rounded-full blur-2xl group-hover:bg-[#cc97ff]/10 transition-all"></div>
+                            <div class="flex flex-col h-full">
+                                <div class="w-12 h-12 bg-[#192540] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[#cc97ff]" style="font-variation-settings: 'FILL' 1">article</span>
+                                </div>
+                                <h3 class="text-2xl font-headline font-bold mb-2 text-[#dee5ff]">My Main Blog</h3>
+                                <p class="text-[#a3aac4] text-sm flex-grow">Insights on design systems, code architecture, and modern UI trends.</p>
+                                <div class="mt-6 flex items-center gap-2 text-[#cc97ff] text-sm font-bold uppercase tracking-tighter">
+                                    Read More 
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Link Card 2 -->
+                        <a href="https://rifkyshre.biz.id/projects" target="_blank" class="group relative overflow-hidden bg-[#091328] p-8 rounded-xl border border-[#40485d]/10 hover:border-[#9093ff]/30 transition-all duration-500 hover:-translate-y-2 text-left">
+                            <div class="absolute -right-4 -top-4 w-24 h-24 bg-[#9093ff]/5 rounded-full blur-2xl group-hover:bg-[#9093ff]/10 transition-all"></div>
+                            <div class="flex flex-col h-full">
+                                <div class="w-12 h-12 bg-[#192540] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[#9093ff]" style="font-variation-settings: 'FILL' 1">folder_special</span>
+                                </div>
+                                <h3 class="text-2xl font-headline font-bold mb-2 text-[#dee5ff]">Latest Projects</h3>
+                                <p class="text-[#a3aac4] text-sm flex-grow">A curated gallery of recent web apps and experimental UI explorations.</p>
+                                <div class="mt-6 flex items-center gap-2 text-[#9093ff] text-sm font-bold uppercase tracking-tighter">
+                                    View Portfolio 
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Link Card 3 -->
+                        <a href="https://rifkyshre.biz.id/contact" target="_blank" class="group relative overflow-hidden bg-[#091328] p-8 rounded-xl border border-[#40485d]/10 hover:border-[#ff95a0]/30 transition-all duration-500 hover:-translate-y-2 text-left">
+                            <div class="absolute -right-4 -top-4 w-24 h-24 bg-[#ff95a0]/5 rounded-full blur-2xl group-hover:bg-[#ff95a0]/10 transition-all"></div>
+                            <div class="flex flex-col h-full">
+                                <div class="w-12 h-12 bg-[#192540] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[#ff95a0]" style="font-variation-settings: 'FILL' 1">send</span>
+                                </div>
+                                <h3 class="text-2xl font-headline font-bold mb-2 text-[#dee5ff]">Contact Me</h3>
+                                <p class="text-[#a3aac4] text-sm flex-grow">Let's discuss your next digital product or design collaboration.</p>
+                                <div class="mt-6 flex items-center gap-2 text-[#ff95a0] text-sm font-bold uppercase tracking-tighter">
+                                    Get In Touch 
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Profile Modal Footer -->
+                    <div class="mt-12 py-8 border-t border-[#40485d]/10 flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto opacity-80 hover:opacity-100 transition-opacity">
+                        <p class="text-[#a3aac4] text-sm mb-4 md:mb-0">© 2026 RifkyShre - Managed by RifkyShre</p>
+                        <div class="flex gap-6">
+                            <a href="#" class="text-[#a3aac4] hover:text-[#cc97ff] text-sm underline decoration-2 underline-offset-4 transition-all">Privacy Policy</a>
+                            <a href="#" class="text-[#a3aac4] hover:text-[#cc97ff] text-sm underline decoration-2 underline-offset-4 transition-all">Terms of Service</a>
+                            <a href="#" class="text-[#a3aac4] hover:text-[#cc97ff] text-sm underline decoration-2 underline-offset-4 transition-all">LinkedIn</a>
+                            <a href="#" class="text-[#a3aac4] hover:text-[#cc97ff] text-sm underline decoration-2 underline-offset-4 transition-all">Dribbble</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-8 md:py-12 pb-24 md:pb-12 border-t border-outline-variant/10 text-center lg:pl-64 px-4">
+        <p class="text-xs md:text-sm text-on-surface-variant">© 2026 RifkyShre - Managed by RifkyShre</p>
+    </footer>
+
+    <!-- Scroll Animations Script -->
+    <script>
+        // Scroll Progress Bar
+        function updateScrollProgress() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            if (!scrollProgress) return;
+            
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) : 0;
+            scrollProgress.style.transform = `scaleX(${progress})`;
+        }
+        
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        window.addEventListener('resize', updateScrollProgress, { passive: true });
+        
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -100px 0px', // Trigger when element is 100px from bottom of viewport
+            threshold: 0.1
+        };
+        
+        const animationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('visible');
+                    entry.target.classList.add('animated'); // Mark as animated so it only animates once
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.anim-fade-up, .anim-scale, .anim-slide-left');
+            animatedElements.forEach(el => {
+                // Start hidden
+                el.classList.remove('visible');
+                el.classList.remove('animated');
+                animationObserver.observe(el);
+            });
+            
+            // Initial scroll progress update
+            updateScrollProgress();
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
